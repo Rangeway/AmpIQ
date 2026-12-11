@@ -88,7 +88,7 @@ button { font: inherit; }
 .photo-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.78) 100%), linear-gradient(90deg, rgba(0,0,0,.45), transparent 45%); }
 .photo-panel--home::after { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.35) 40%, rgba(0,0,0,.82) 100%), linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.4)); }
 .photo-panel--tesla::after { background: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.85) 100%), linear-gradient(90deg, rgba(0,0,0,.36), transparent 42%); }
-.photo-panel--study::after { background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.42) 40%, rgba(0,0,0,.9) 100%), linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.28) 60%, rgba(0,0,0,.12)); }
+.photo-panel--study::after { background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.18) 38%, rgba(0,0,0,.86) 100%), linear-gradient(90deg, rgba(0,0,0,.5), transparent 55%); }
 .photo-panel--study .photo-panel__content { padding-top: 7.5rem; }
 .photo-panel--quote::after { background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.35) 40%, rgba(0,0,0,.9)); }
 .photo-panel--opinion { align-items: center; }
