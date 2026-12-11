@@ -27,7 +27,7 @@ GitHub Pages with the custom domain `ampiq.tech`.
 └── docs/                                   # Marketing material and historical specs
 ```
 
-Internal tool pages (`tools.html` and the pages it links to) are `noindex` and not part of the public site.
+Internal tool pages (`tools.html` and the pages it links to) are `noindex` and not part of the public site. They use `assets/internal.css` on top of the shared stylesheet.
 
 See `CLAUDE.md` for the design system and brand rules.
 

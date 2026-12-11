@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Feasibility Study Report Template | AmpIQ</title>
+  <link rel="icon" href="assets/ampiq-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Inter+Tight:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/internal.css">
+  <style>
+    .verdict { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; margin-top: clamp(2.5rem, 4vw, 3.25rem); padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--ink); color: #fff; }
+    .verdict .label { color: rgba(255,255,255,.6); }
+    .verdict strong { display: block; margin-top: .4rem; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+    .verdict p { margin: 0; color: var(--white-soft); font-size: .95rem; line-height: 1.65; }
+    .verdict .fill { background: rgba(255,255,255,.12); color: #fff; }
+    .tpl-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding: .85rem 1rem; border: 1px dashed var(--accent); color: var(--ink-soft); font-size: .82rem; }
+    @media print { .verdict { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    @media (max-width: 720px) { .verdict { grid-template-columns: 1fr; gap: 1rem; } }
+  </style>
+</head>
+<body class="internal">
+  <main class="doc">
+    <header class="doc-header"><img src="assets/ampiq-logo.png" alt="AmpIQ"><div class="doc-contact"><a href="https://ampiq.tech">ampiq.tech</a><br><a data-user="info" data-domain="ampiq.tech" href="mailto:info@ampiq.tech">info@ampiq.tech</a><br><a class="doc-back no-print" href="tools.html">← All tools</a></div></header>
+
+    <div class="tpl-bar no-print"><span>Template. Click any text to edit it in place, then print or save as PDF. Highlighted brackets are fields to replace.</span><button class="btn" type="button" onclick="window.print()">Print or save PDF</button></div>
+    <div contenteditable="true" spellcheck="true">
+    <section class="doc-intro">
+      <div><p class="kicker">Charging Feasibility Study</p><h1><span class="fill">[Site name]</span></h1></div>
+      <p>Prepared for <span class="fill">[Client]</span> · <span class="fill">[Site address]</span><br>Prepared by AmpIQ LLC · <span class="fill">[Date]</span></p>
+    </section>
+    <div class="doc-ledger"><div><span>Concept</span><strong><span class="fill">[8 Level 2 and 4 DC fast]</span></strong></div><div><span>All-in cost</span><strong><span class="fill">[$0]</span></strong></div><div><span>Base-case payback</span><strong><span class="fill">[0.0 years]</span></strong></div><div><span>Debt coverage, base</span><strong><span class="fill">[0.00x]</span></strong></div></div>
+
+    <section class="verdict">
+      <div><span class="label">Recommendation</span><strong><span class="fill">[Go / Conditional / No-go]</span></strong></div>
+      <p><span class="fill">[Two or three sentences: the answer, the main reason, and the condition that would change it. For a conditional answer, name the condition, for example a lower rent, a different rate schedule, or a confirmed utility upgrade cost.]</span></p>
+    </section>
+
+    <section class="doc-section">
+      <div class="doc-section__head"><div><p class="kicker">01 / The site</p><h2>Site and project concept.</h2></div><p><span class="fill">[One paragraph on the property, traffic, dwell time, nearby charging, and site control.]</span></p></div>
+      <table class="doc-table"><tbody>
+        <tr><td>Property type and use</td><td><span class="fill">[Hotel, 120 rooms, highway frontage]</span></td></tr>
+        <tr><td>Serving utility and rate</td><td><span class="fill">[Utility, rate schedule]</span></td></tr>
+        <tr><td>Existing service</td><td><span class="fill">[Amperage, voltage, transformer]</span></td></tr>
+        <tr><td>Charger configuration</td><td><span class="fill">[Ports, power levels, layout reference]</span></td></tr>
+        <tr><td>Site control</td><td><span class="fill">[Owned, leased, ground lease terms]</span></td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="doc-section">
+      <div class="doc-section__head"><div><p class="kicker">02 / Cost</p><h2>All-in project cost.</h2></div><p>Preliminary estimate from the concept layout. Final figures depend on design, bids, and utility confirmation.</p></div>
+      <table class="doc-table">
+        <thead><tr><th>Line item</th><th>Basis</th><th class="r">Estimate</th></tr></thead>
+        <tbody>
+          <tr><td>Hardware and software</td><td><span class="fill">[Units and platform]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Installation</td><td><span class="fill">[Trenching, conduit, pads, labor]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Utility service and upgrades</td><td><span class="fill">[Transformer, switchgear, service]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Design, permits, and fees</td><td><span class="fill">[Design set, permits, inspections]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Contingency</td><td><span class="fill">[10 to 15%]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr class="total"><td>Total before incentives</td><td></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Estimated incentives</td><td><span class="fill">[Programs, estimated based on current availability]</span></td><td class="r"><span class="fill">[($0)]</span></td></tr>
+          <tr class="total"><td>Net project cost</td><td></td><td class="r"><span class="fill">[$0]</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section">
+      <div class="doc-section__head"><div><p class="kicker">03 / Revenue</p><h2>Utilization cases.</h2></div><p><span class="fill">[How the cases were built: traffic, EV share, competing chargers, dwell time, and ramp-up.]</span></p></div>
+      <table class="doc-table">
+        <thead><tr><th>Assumption</th><th class="r">Downside</th><th class="r">Base</th><th class="r">Upside</th></tr></thead>
+        <tbody>
+          <tr><td>Sessions per port per day, year 3</td><td class="r"><span class="fill">[0]</span></td><td class="r"><span class="fill">[0]</span></td><td class="r"><span class="fill">[0]</span></td></tr>
+          <tr><td>Energy per session (kWh)</td><td class="r"><span class="fill">[0]</span></td><td class="r"><span class="fill">[0]</span></td><td class="r"><span class="fill">[0]</span></td></tr>
+          <tr><td>Price to driver ($/kWh)</td><td class="r"><span class="fill">[$0.00]</span></td><td class="r"><span class="fill">[$0.00]</span></td><td class="r"><span class="fill">[$0.00]</span></td></tr>
+          <tr><td>Utilization, stabilized</td><td class="r"><span class="fill">[0%]</span></td><td class="r"><span class="fill">[0%]</span></td><td class="r"><span class="fill">[0%]</span></td></tr>
+          <tr class="total"><td>Gross charging revenue, year 3</td><td class="r"><span class="fill">[$0]</span></td><td class="r"><span class="fill">[$0]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section">
+      <div class="doc-section__head"><div><p class="kicker">04 / Operating costs</p><h2>What it costs to earn it.</h2></div><p>Annual, base case, year 3.</p></div>
+      <table class="doc-table">
+        <thead><tr><th>Cost</th><th>Basis</th><th class="r">Annual</th></tr></thead>
+        <tbody>
+          <tr><td>Energy</td><td><span class="fill">[Energy rate, $/kWh]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Demand or subscription charges</td><td><span class="fill">[Peak kW, rate]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Rent or ground lease</td><td><span class="fill">[Lease terms]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Network, payments, and support</td><td><span class="fill">[Per port fees, processing]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Maintenance and warranty</td><td><span class="fill">[Service plan]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr class="total"><td>Net operating income</td><td></td><td class="r"><span class="fill">[$0]</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section">
+      <div class="doc-section__head"><div><p class="kicker">05 / Returns</p><h2>Payback and coverage.</h2></div><p><span class="fill">[Financing assumption: cash, or loan amount, rate, and term.]</span></p></div>
+      <table class="doc-table">
+        <thead><tr><th>Measure</th><th class="r">Downside</th><th class="r">Base</th><th class="r">Upside</th></tr></thead>
+        <tbody>
+          <tr><td>Simple payback</td><td class="r"><span class="fill">[0.0 yrs]</span></td><td class="r"><span class="fill">[0.0 yrs]</span></td><td class="r"><span class="fill">[0.0 yrs]</span></td></tr>
+          <tr><td>Ten-year net cash flow</td><td class="r"><span class="fill">[$0]</span></td><td class="r"><span class="fill">[$0]</span></td><td class="r"><span class="fill">[$0]</span></td></tr>
+          <tr><td>Debt service coverage, year 3</td><td class="r"><span class="fill">[0.00x]</span></td><td class="r"><span class="fill">[0.00x]</span></td><td class="r"><span class="fill">[0.00x]</span></td></tr>
+          <tr><td>Break-even sessions per port per day</td><td class="r" colspan="3"><span class="fill">[0.0]</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section">
+      <div class="doc-split">
+        <div><p class="kicker">What would change the answer</p><h3>Risks and conditions.</h3><ul class="doc-list doc-list--not"><li><span class="fill">[Utility upgrade cost or timeline]</span></li><li><span class="fill">[Lease terms or landlord consent]</span></li><li><span class="fill">[Utilization below the downside case]</span></li><li><span class="fill">[Incentive timing or eligibility]</span></li></ul></div>
+        <div><p class="kicker">Recommended next steps</p><h3>If you proceed.</h3><ul class="doc-list"><li><span class="fill">[Confirm service capacity with the utility]</span></li><li><span class="fill">[Finalize lease or site terms]</span></li><li><span class="fill">[Commission the permit-ready design set]</span></li><li><span class="fill">[Submit time-sensitive incentive applications]</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <div class="doc-section__head"><div><p class="kicker">Limitations</p><h2>How to read this study.</h2></div><p></p></div>
+      <p class="doc-p">This study is a desk-based financial analysis prepared from information available at the time of writing and the inputs provided by the client. It is not stamped engineering, a field survey, a utility capacity confirmation, a construction bid, or investment, legal, or tax advice. Utilization and revenue are estimates, not guarantees. Incentives are estimated based on current availability and are subject to program rules, funding, and timing.</p>
+    </section>
+    </div>
+    <footer class="doc-footer"><span>AmpIQ LLC · ampiq.tech · info@ampiq.tech</span><span>Prepared for the named client. Confidential.</span></footer>
+  </main>
+  <script src="assets/main.js"></script>
+</body>
+</html>

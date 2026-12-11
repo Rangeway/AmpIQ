@@ -1,289 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>AmpIQ Tools</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --pink: #ED4E93;
-    --purple: #A855F7;
-    --blue: #3B82F6;
-    --navy: #070D1F;
-    --bg: #070D1F;
-    --gradient: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
-    --card-bg: rgba(255,255,255,0.035);
-    --card-border: rgba(255,255,255,0.1);
-    --text: #f4f7fc;
-    --text-muted: rgba(244,247,252,0.66);
-    --text-faint: rgba(244,247,252,0.42);
-    --font-display: "Bricolage Grotesque", Georgia, serif;
-    --font-body: "Hanken Grotesk", system-ui, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: var(--font-body);
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .header {
-    width: 100%;
-    background:
-      radial-gradient(120% 140% at 50% 0%, rgba(168,85,247,0.18), transparent 60%),
-      var(--navy);
-    border-bottom: 1px solid var(--card-border);
-    padding: 2.75rem 1.5rem 2.25rem;
-    text-align: center;
-    position: relative;
-  }
-
-  .header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 1px;
-    background: var(--gradient);
-    opacity: 0.85;
-  }
-
-  .header img {
-    height: 36px;
-    margin-bottom: 1rem;
-    filter: brightness(0) invert(1);
-  }
-
-  .header h1 {
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.01em;
-  }
-
-  .header p {
-    color: var(--text-faint);
-    font-size: 0.85rem;
-    margin-top: 0.4rem;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 640px;
-    padding: 2.25rem 1.5rem 3rem;
-  }
-
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-    margin-bottom: 0.85rem;
-    padding-left: 0.25rem;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .section-label::before {
-    content: "";
-    width: 22px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--gradient);
-    flex-shrink: 0;
-  }
-
-  .card-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-    margin-bottom: 2rem;
-  }
-
-  a.card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 10px;
-    text-decoration: none;
-    color: var(--text);
-    overflow: hidden;
-    transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
-  }
-
-  /* gradient corner-tick, revealed on hover */
-  a.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 14px;
-    height: 14px;
-    background: var(--gradient);
-    clip-path: polygon(0 0, 100% 0, 0 100%);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  a.card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(237,78,147,0.55);
-    background: rgba(255,255,255,0.06);
-    box-shadow: 0 8px 28px rgba(7,13,31,0.5);
-  }
-
-  a.card:hover::before { opacity: 1; }
-
-  .card-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: var(--gradient);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 1.1rem;
-  }
-
-  .card-body { flex: 1; min-width: 0; }
-
-  .card-title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.95rem;
-    line-height: 1.3;
-    color: var(--text);
-  }
-
-  .card-desc {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-top: 0.2rem;
-    line-height: 1.45;
-  }
-
-  .card-arrow {
-    color: var(--text-faint);
-    font-size: 1.1rem;
-    flex-shrink: 0;
-    transition: transform 0.2s, color 0.2s;
-  }
-
-  a.card:hover .card-arrow {
-    transform: translateX(3px);
-    color: var(--text);
-  }
-
-  .footer {
-    text-align: center;
-    padding: 1.25rem;
-    font-size: 0.75rem;
-    color: var(--text-faint);
-  }
-
-  .footer a {
-    color: var(--text-faint);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .footer a:hover { color: var(--text); text-decoration: underline; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tools | AmpIQ</title>
+  <link rel="icon" href="assets/ampiq-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=Inter+Tight:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/internal.css">
 </head>
-<body>
+<body class="internal">
+  <main class="doc hub">
+    <header class="doc-header"><img src="assets/ampiq-logo.png" alt="AmpIQ"><div class="doc-contact"><a href="https://ampiq.tech">ampiq.tech</a><br><a data-user="info" data-domain="ampiq.tech" href="mailto:info@ampiq.tech">info@ampiq.tech</a><br></div></header>
 
-  <div class="header">
-    <img src="assets/ampiq-logo.png" alt="AmpIQ">
-    <h1>Internal Tools</h1>
-    <p>Documents and utilities for AmpIQ operations</p>
-  </div>
+    <section class="doc-intro doc-intro--single">
+      <div><p class="kicker">Internal</p><h1>AmpIQ tools.</h1></div>
+      <p>Client documents, the proposal and pricing tools, and the Feasibility Study kit, in one place. These pages are not linked from the site or indexed.</p>
+    </section>
 
-  <div class="container">
+    <section class="hub-group"><p class="kicker">Send to clients</p>
+<a class="hub-link" href="feeschedule.html"><span class="num">01</span><span><strong>Fee schedule<span class="tag">Print</span></strong><em>Every service and price, from the discovery call to ongoing management.</em></span><span aria-hidden="true">→</span></a><a class="hub-link" href="one-pager.html"><span class="num">02</span><span><strong>One-pager<span class="tag">Print</span></strong><em>A single-page overview of AmpIQ, the process, and how we compare.</em></span><span aria-hidden="true">→</span></a><a class="hub-link" href="feasibility-study-brief.html"><span class="num">03</span><span><strong>Feasibility Study brief<span class="tag">Print</span></strong><em>The leave-behind for the $3,500 study: what we model, what you receive, how it works.</em></span><span aria-hidden="true">→</span></a><a class="hub-link" href="feasibility-intake.html"><span class="num">04</span><span><strong>Feasibility intake checklist<span class="tag">Print</span></strong><em>What a client sends us before the five-day clock starts.</em></span><span aria-hidden="true">→</span></a>
+    </section>
 
-    <div class="section-label">Client-Facing Documents</div>
-    <div class="card-group">
-      <a class="card" href="/feeschedule.html">
-        <div class="card-icon">💰</div>
-        <div class="card-body">
-          <div class="card-title">Fee Schedule</div>
-          <div class="card-desc">Consulting tiers, individual services, hardware margins, and management rev share</div>
-        </div>
-        <div class="card-arrow">›</div>
-      </a>
-      <a class="card" href="/one-pager.html">
-        <div class="card-icon">📄</div>
-        <div class="card-body">
-          <div class="card-title">One-Pager</div>
-          <div class="card-desc">Single-page company overview with process, differentiators, and verticals</div>
-        </div>
-        <div class="card-arrow">›</div>
-      </a>
-    </div>
+    <section class="hub-group"><p class="kicker">Build and model</p>
+<a class="hub-link" href="proposal-generator.html"><span class="num">05</span><span><strong>Proposal generator<span class="tag">Tool</span></strong><em>Pick services, equipment, and costs. The proposal builds as you type.</em></span><span aria-hidden="true">→</span></a><a class="hub-link" href="calculator.html"><span class="num">06</span><span><strong>Project calculator<span class="tag">Internal</span></strong><em>What a project earns AmpIQ across studies, design, fees, margin, and management.</em></span><span aria-hidden="true">→</span></a><a class="hub-link" href="feasibility-report-template.html"><span class="num">07</span><span><strong>Feasibility report template<span class="tag">Template</span></strong><em>The study deliverable. Edit in the browser, then save as PDF.</em></span><span aria-hidden="true">→</span></a>
+    </section>
 
-    <div class="section-label">Interactive Tools</div>
-    <div class="card-group">
-      <a class="card" href="/proposal-generator.html">
-        <div class="card-icon">⚡</div>
-        <div class="card-body">
-          <div class="card-title">Proposal Generator</div>
-          <div class="card-desc">Form-driven tool that builds branded proposals with live preview</div>
-        </div>
-        <div class="card-arrow">›</div>
-      </a>
-      <a class="card" href="/calculator.html">
-        <div class="card-icon">🔢</div>
-        <div class="card-body">
-          <div class="card-title">Project Calculator</div>
-          <div class="card-desc">Model consulting fees, hardware margins, and management revenue per project</div>
-        </div>
-        <div class="card-arrow">›</div>
-      </a>
-    </div>
+    <section class="hub-group"><p class="kicker">Quick links</p>
+<a class="hub-link" href="https://ampiq.tech" target="_blank" rel="noopener"><span class="num">08</span><span><strong>ampiq.tech</strong><em>The public website.</em></span><span aria-hidden="true">→</span></a><a class="hub-link" href="https://cal.com/zakwinnick/ampiq" target="_blank" rel="noopener"><span class="num">09</span><span><strong>Discovery call booking</strong><em>cal.com/zakwinnick/ampiq</em></span><span aria-hidden="true">→</span></a>
+    </section>
 
-    <div class="section-label">Quick Links</div>
-    <div class="card-group">
-      <a class="card" href="https://ampiq.tech">
-        <div class="card-icon">🌐</div>
-        <div class="card-body">
-          <div class="card-title">ampiq.tech</div>
-          <div class="card-desc">Public website</div>
-        </div>
-        <div class="card-arrow">›</div>
-      </a>
-      <a class="card" href="https://cal.com/zakwinnick/ampiq">
-        <div class="card-icon">📅</div>
-        <div class="card-body">
-          <div class="card-title">Discovery Call Booking</div>
-          <div class="card-desc">cal.com/zakwinnick/ampiq</div>
-        </div>
-        <div class="card-arrow">›</div>
-      </a>
-    </div>
-
-  </div>
-
-  <div class="footer">
-    AmpIQ LLC &middot; <a href="mailto:info@ampiq.tech">info@ampiq.tech</a> &middot; (650) 667-7279
-  </div>
-
+    <footer class="doc-footer"><span>AmpIQ LLC · <a data-user="info" data-domain="ampiq.tech" href="mailto:info@ampiq.tech">info@ampiq.tech</a></span><span>Internal use only</span></footer>
+  </main>
+  <script src="assets/main.js"></script>
 </body>
 </html>

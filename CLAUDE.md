@@ -35,7 +35,7 @@ Public pages share one design system through `assets/styles.css` and `assets/mai
 - `assets/main.js`: copyright year, JS-assembled email links, header state on scroll, mobile menu.
 - `sitemap.xml` and `robots.txt`: the seven public pages are listed in the sitemap; internal pages are disallowed in robots.
 
-Internal pages (`tools.html`, `calculator.html`, `feeschedule.html`, `one-pager.html`, `proposal-generator.html`, `proposal-template.html`, `site-screen-brief.html`, `broker-referral-sheet.html`) are `noindex`, disallowed in `robots.txt`, and excluded from the sitemap. They are not part of the public site.
+Internal pages (`tools.html`, `calculator.html`, `feeschedule.html`, `one-pager.html`, `proposal-generator.html`, `feasibility-study-brief.html`, `feasibility-intake.html`, `feasibility-report-template.html`, `site-screen-brief.html`, `broker-referral-sheet.html`) are `noindex`, disallowed in `robots.txt`, and excluded from the sitemap. They are not part of the public site. `tools.html` is the hub. Internal pages load `assets/styles.css`, then `assets/internal.css` (document, table, form, tool, and print styles), and `assets/main.js` for email links. Printable documents (fee schedule, one-pager, Feasibility Study brief, intake checklist) must print cleanly; the one-pager must fit one letter page. Margins and markup appear only in `calculator.html`, never in client documents. Never name third-party design or engineering software anywhere in the repo.
 
 Offer ladder, reflected in page copy and cross-links: Site Screen ("is this site worth the next dollar?") then Feasibility Study ("does it pencil?") then orchestration of the build.
 

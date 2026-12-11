@@ -4,7 +4,7 @@
 
 ## Project Structure
 
-Static marketing site with no build system. Seven public HTML pages share `assets/styles.css` and `assets/main.js`. Internal tool pages are `noindex` and excluded from the sitemap. `CNAME` supports GitHub Pages and must not be removed or renamed.
+Static marketing site with no build system. Seven public HTML pages share `assets/styles.css` and `assets/main.js`. Internal tool pages (hub: `tools.html`) are `noindex`, disallowed in `robots.txt`, excluded from the sitemap, and add `assets/internal.css` after the shared stylesheet. Never name third-party design or engineering software anywhere in the repo. `CNAME` supports GitHub Pages and must not be removed or renamed.
 
 ## Development
 

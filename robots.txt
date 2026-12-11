@@ -5,7 +5,9 @@ Disallow: /calculator.html
 Disallow: /feeschedule.html
 Disallow: /one-pager.html
 Disallow: /proposal-generator.html
-Disallow: /proposal-template.html
+Disallow: /feasibility-study-brief.html
+Disallow: /feasibility-intake.html
+Disallow: /feasibility-report-template.html
 Disallow: /site-screen-brief.html
 Disallow: /broker-referral-sheet.html
 
