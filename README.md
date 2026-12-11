@@ -1,25 +1,37 @@
 # AmpIQ Website
 
-Single-page website for [AmpIQ](https://ampiq.tech), a hardware-agnostic EV charging consulting firm.
+Marketing site for [AmpIQ](https://ampiq.tech), an independent, hardware-agnostic EV charging consulting firm.
 
 ## Hosting
 
-Hosted on GitHub Pages with custom domain `ampiq.tech`.
+GitHub Pages with the custom domain `ampiq.tech`.
 
 ## Structure
 
 ```
-├── index.html      # Single-page site
-├── CNAME           # Custom domain config
+├── index.html                              # Home
+├── services.html                           # Services
+├── about.html                              # About
+├── site-screen.html                        # Pre-Acquisition Site Screen
+├── feasibility-study.html                  # Charging Feasibility Study
+├── incentives.html                         # Incentives guide
+├── tesla-supercharger-for-business.html    # Tesla Supercharger for Business guide
 ├── assets/
-│   ├── ampiq-logo.png    # Full wordmark logo
-│   └── ampiq-icon.png    # Icon/mark only
-└── README.md
+│   ├── styles.css                          # Shared design system
+│   ├── main.js                             # Shared behavior
+│   ├── ampiq-logo.png                      # Wordmark
+│   ├── ampiq-icon.png                      # Icon
+│   └── *.webp, *.jpg                       # Photography
+├── sitemap.xml, robots.txt
+├── CNAME                                   # Custom domain config
+└── docs/                                   # Marketing material and historical specs
 ```
 
-## Local Development
+Internal tool pages (`tools.html` and the pages it links to) are `noindex` and not part of the public site.
 
-Open `index.html` in a browser, or use a local server:
+See `CLAUDE.md` for the design system and brand rules.
+
+## Local Development
 
 ```bash
 npx serve .

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-AmpIQ (ampiq.tech) is the marketing website for an independent, hardware-agnostic EV charging consulting firm. AmpIQ positions itself as the orchestrator who plans, coordinates, and oversees a property owner's charging project from first question to live chargers. No build tools, no frameworks, no dependencies — static HTML, one shared stylesheet, one shared script.
+AmpIQ (ampiq.tech) is the marketing website for an independent, hardware-agnostic EV charging consulting firm. AmpIQ positions itself as the owner-side orchestrator who plans, coordinates, and oversees a property owner's charging project from first question to live chargers. No build tools, no frameworks, no dependencies: static HTML, one shared stylesheet, one shared script.
 
 ## Development
 
@@ -14,54 +14,65 @@ npx serve .
 python3 -m http.server 8000
 ```
 
-No build step. No `npm install`. Just serve the directory and open in a browser.
+No build step. No `npm install`. Serve the directory and open it in a browser.
 
 ## Deployment
 
-GitHub Pages, push to `main`. Custom domain mapped via `CNAME` file (`ampiq.tech`). Do not modify or delete the CNAME file. The `ampiq.net → ampiq.tech` redirect is DNS/registrar/Cloudflare config, not a repo file.
+GitHub Pages, push to `main`. Custom domain mapped via `CNAME` (`ampiq.tech`). Do not modify or delete the CNAME file. The `ampiq.net` to `ampiq.tech` redirect is DNS, registrar, or Cloudflare config, not a repo file.
 
 ## Architecture
 
-Three public pages share one design system via external CSS and JS (the single source of truth — do not re-inline per page):
+Public pages share one design system through `assets/styles.css` and `assets/main.js` (the single source of truth; do not re-inline styles or scripts per page):
 
-- `index.html` — single-scroll home: hero, orchestrator centerpiece, what-we-handle services, "the questions you're really asking", incentives teaser, Tesla teaser, why AmpIQ, property types, about, final CTA, footer.
-- `incentives.html` — the three-layer-cake incentive explainer (federal, state, utility).
-- `tesla-supercharger-for-business.html` — neutral-advisor page, SEO-targeted at "Tesla Supercharger for Business".
-- `assets/styles.css` — the entire design system.
-- `assets/main.js` — copyright year, nav glass-on-scroll, mobile fullscreen menu, scroll-reveal, and JS-assembled email link.
-- `sitemap.xml` / `robots.txt` — three public pages listed; internal tool pages disallowed.
-- Internal tools (`tools.html`, `calculator.html`, `feeschedule.html`, `one-pager.html`, `proposal-generator.html`, `proposal-template.html`) are self-contained, `noindex`, and excluded from the sitemap. They are NOT part of the public site and do not use the shared design system.
+- `index.html`: home. Photo hero ("Parking, revalued."), orchestrator split panel (`#orchestrator`), services overview, "Start with the decision you are making" guides section, final CTA.
+- `services.html`: the six services (site screen, site assessment, system planning, incentive coordination, procurement and installation oversight, commissioning and management), plus property types.
+- `about.html`: why AmpIQ and how we work.
+- `site-screen.html`: Pre-Acquisition Site Screen. Desk-based decision memo; the first rung of the offer ladder.
+- `feasibility-study.html`: Charging Feasibility Study. Flat-fee financial study (cost, utilization, utility rate, lease, incentives, payback, lender coverage); the second rung.
+- `incentives.html`: how federal, state, and utility programs layer.
+- `tesla-supercharger-for-business.html`: neutral field guide to Tesla Supercharger for Business.
+- `assets/styles.css`: the entire design system.
+- `assets/main.js`: copyright year, JS-assembled email links, header state on scroll, mobile menu.
+- `sitemap.xml` and `robots.txt`: the seven public pages are listed in the sitemap; internal pages are disallowed in robots.
 
-## Design System ("engineered precision")
+Internal pages (`tools.html`, `calculator.html`, `feeschedule.html`, `one-pager.html`, `proposal-generator.html`, `proposal-template.html`, `site-screen-brief.html`, `broker-referral-sheet.html`) are `noindex`, disallowed in `robots.txt`, and excluded from the sitemap. They are not part of the public site.
 
-Dark-dominant, blueprint/spec-sheet aesthetic. Depth comes from precision and layering, not decoration.
+Offer ladder, reflected in page copy and cross-links: Site Screen ("is this site worth the next dollar?") then Feasibility Study ("does it pencil?") then orchestration of the build.
 
-- **Colors**: Pink `#ED4E93`, Purple `#A855F7`, Blue `#3B82F6`, base Navy `#070D1F`. Tokens in `:root` (`--pink`, `--purple`, `--blue`, `--navy`, surfaces, lines, ink).
-- **Gradient**: `linear-gradient(135deg, var(--pink), var(--purple), var(--blue))` as a RESTRAINED signature accent only — logo, primary CTA, one hero phrase, layer numbers, and card corner ticks. Never spread across every heading.
-- **Typography**: Bricolage Grotesque (display, `--font-display`), Hanken Grotesk (body, `--font-body`), IBM Plex Mono (`--font-mono`) for eyebrows, measurement-style labels, and numeric callouts. All via Google Fonts. Do NOT reintroduce Space Grotesk, Montserrat, Outfit, Inter, or Roboto.
-- **Background**: fixed fine grid with radial mask + faint SVG grain, plus per-section `.glow` color washes.
-- **Responsive**: breakpoints at 980px and 620px.
+Marketing material and history live in `docs/`. The specs in `docs/superpowers/specs/` describe the earlier dark "engineered precision" design and are historical only; do not build from them.
+
+## Design System
+
+Warm paper and ink, editorial and calm, with full-bleed operating photography. Restraint over decoration.
+
+- **Colors** (tokens in `:root`): paper `#f0ede6`, paper-alt `#e8e4da`, ink `#0e1116`, ink-soft `#4a4e56`, ink-mute `#8a8e96`, accent terracotta `#b85c38`, plus `--line`, `--white-line`, `--white-soft`. The accent is for small marks only: numbers, arrows, list markers, selection, focus, and an occasional `.accent` word. No gradients.
+- **Typography**: Geist (fallback Inter Tight) via Google Fonts, set in `--font`. Headlines use `.display` (weight 500, tight negative tracking) with size modifiers `--section`, `--panel`, `--compact`. Do not reintroduce Bricolage Grotesque, Hanken Grotesk, IBM Plex Mono, Space Grotesk, Montserrat, Outfit, Inter, or Roboto.
+- **Section rhythm**: `.section--paper`, `.section--paper-alt`, and `.section--ink` alternate; content sits in `.section-inner` (max 1400px).
+- **Responsive**: breakpoints at 820px and 540px.
 
 ## Key Patterns
 
-- The `.label` mono device (`01 / SECTION NAME`) anchors each section.
-- Cards (`.card`) get a gradient corner-tick on hover; hairline `1px` rules separate sections (`.section + .section`).
-- Nav: white text, transparent over hero, glassmorphic dark glass when scrolled (`.nav.scrolled`).
-- Mobile: fullscreen `.mobile-menu` overlay with hamburger→X.
-- Scroll reveal: `.reveal` → `.visible`, driven by a position-based scroll check in `main.js` (NOT IntersectionObserver — that skipped sections on fast scroll and anchor jumps). No-JS users see everything (`.js .reveal` only hides when JS is present).
-- Hero page-load stagger is pure CSS (`.load > *`), so it works without JS.
-- All CTAs link to `https://cal.com/zakwinnick/ampiq` in a new tab.
-- **Email**: rendered via `data-user`/`data-domain` attributes assembled in `main.js`, so no literal address sits in the served HTML. This deliberately dodges Cloudflare Email Address Obfuscation rewriting it to "[email protected]". Verify the live email link after any deploy.
+- Page hero: `.photo-panel.photo-panel--hero` with a full-bleed image and low-left copy (`.kicker`, `h1.display`, `.lede`, `.button-row`). Each page can add a modifier (`--home`, `--tesla`, `--quote`, `--study`) to tune the image overlay.
+- Section headers: `.section-header` pairs a kicker and display headline with a `.lede`.
+- Kickers: `.kicker` is small uppercase tracked text; `.kicker--light` on dark backgrounds.
+- Numbered content: `.service`, `.principle`, `.three-up`, `.decision-card`, and `.process-rail` use accent-colored `01`, `02` numbering.
+- Offer pages: `.decision-ledger` (four facts in the hero), `.decision-grid`, `.scope-split` with `.scope-list` and `.scope-list--not`, `.process-rail`, and `.decision-outcome`.
+- Two-column comparisons: `.fit-grid` and `.dual-copy`.
+- Buttons: `.pill--solid` (white) and `.pill--ghost` (glass) on dark; `.arrow-link` and `.service__link` for text links with an accent arrow.
+- Navigation: fixed `.site-header`, transparent over the hero, becoming a floating glass pill after 24px of scroll (`.site-header--scrolled`, toggled in `main.js`). Primary links: How it works, Services, About, plus a Schedule pill.
+- Mobile: fullscreen `.mobile-menu` toggled by `[data-menu-toggle]`.
+- Footer: identical on every public page, with Site, Guides, and Contact columns. Guides lists the Site Screen, Feasibility Study, Incentives, and Supercharger for Business. When adding a public page, update the footer on every page.
+- Each page opens with an HTML comment describing its hero idea (`<!-- HERO: ... -->`).
+- Analytics: every public page loads the Tinylytics embed in `<head>`.
+- All scheduling CTAs link to `https://cal.com/zakwinnick/ampiq` in a new tab.
+- **Email**: links carry `data-user` and `data-domain`, assembled in `main.js`, so Cloudflare Email Address Obfuscation cannot rewrite them to "[email protected]". Verify the live email link after any deploy.
 
 ## Brand Voice (enforced in all copy)
 
-No em dashes. Oxford comma always. Complete sentences, plain language. "We" framing without implying staff size. Hardware-agnostic / "right fit" — never claim "unbiased" or "unaffiliated". No pricing, markup, or margin numbers. Incentive and Tesla-program claims stay qualitative and caveated ("based on current program availability"), and the federal incentive layer is time-sensitive (verify against current sources before launch). Rangeway appears only as the founder credential. No ChargePoint recommendation or disparagement. Phone number is never public; public email is info@ampiq.tech.
+No em dashes. Oxford comma always. Complete sentences, plain language. "We" framing without implying staff size. Hardware-agnostic and "right fit"; never claim "unbiased" or "unaffiliated". No markup or margin numbers anywhere public. Service prices appear only where approved: the Feasibility Study shows its flat fee. Incentive and Tesla-program claims stay qualitative and caveated ("based on current availability"). Do not present a design or study fee credited toward construction as savings; AmpIQ's position is that owner-held work preserves competitive bidding. Rangeway appears only as the founder credential. No ChargePoint recommendation or disparagement. The phone number is never public; the public email is info@ampiq.tech.
 
 ## Assets
 
-- `assets/ampiq-logo.png` — full wordmark (nav, footer)
-- `assets/ampiq-icon.png` — icon/mark only (favicon, OG image, about section)
-
-## Spec
-
-Redesign design spec lives at `docs/superpowers/specs/2026-06-01-ampiq-redesign-design.md`.
+- `assets/ampiq-logo.png`: full wordmark (nav, footer), inverted to white with CSS.
+- `assets/ampiq-icon.png`: icon (favicon, OG image).
+- Hero and section photos are `.webp` or `.jpg` in `assets/`. Check usage before reusing an image on a new page.
